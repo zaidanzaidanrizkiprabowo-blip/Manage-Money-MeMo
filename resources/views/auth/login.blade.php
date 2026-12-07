@@ -1,4 +1,9 @@
 <x-guest-layout>
+    <div class="mb-5">
+        <h1 class="font-display text-xl font-bold text-text">Masuk ke DompetKu</h1>
+        <p class="text-xs text-text/75 mt-1">Kelola transaksi, dompet, dan budget harian Anda.</p>
+    </div>
+
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
@@ -26,20 +31,20 @@
 
         <!-- Remember Me -->
         <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
+            <label for="remember_me" class="inline-flex items-center cursor-pointer">
+                <input id="remember_me" type="checkbox" class="rounded bg-bg/60 border-muted text-accent focus:ring-[#7D66B8] focus:ring-offset-surface" name="remember">
+                <span class="ms-2 text-sm text-text/85">{{ __('Remember me') }}</span>
             </label>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-muted/50">
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
+                <a class="underline decoration-[#7D66B8] text-sm font-medium text-text/85 hover:text-text rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D66B8]" href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif
 
-            <x-primary-button class="ms-3">
+            <x-primary-button class="ms-auto">
                 {{ __('Log in') }}
             </x-primary-button>
         </div>

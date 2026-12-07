@@ -1,3 +1,54 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    --color-bg: #F9DAD0;
+    --color-surface: #F5F2B8;
+    --color-accent: #A491D3;
+    --color-accent-soft: #C5DCA0;
+    --color-muted: #818AA3;
+    --color-text: #232838;
+}
+
+@layer base {
+    html {
+        color-scheme: light;
+        background-color: var(--color-bg);
+        color: var(--color-text);
+    }
+
+    body {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    select option {
+        background-color: #FAF8DC;
+        color: var(--color-text);
+    }
+}
+
+@layer components {
+    .glass-nav {
+        background-color: #F9DAD0;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        box-shadow: 0 4px 24px rgba(129, 138, 163, 0.18);
+    }
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .glass-nav {
+            background-color: rgba(249, 218, 208, 0.55);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+            backdrop-filter: blur(14px) saturate(140%);
+        }
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}

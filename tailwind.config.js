@@ -12,8 +12,17 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                bg: '#F9DAD0',
+                surface: '#F5F2B8',
+                accent: '#A491D3',
+                'accent-soft': '#C5DCA0',
+                muted: '#818AA3',
+                text: '#232838',
+            },
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
+                display: ['"Space Grotesk"', '"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
             },
         },
     },

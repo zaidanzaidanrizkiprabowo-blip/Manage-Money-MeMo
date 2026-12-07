@@ -1,20 +1,20 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h1 class="font-semibold text-lg text-gray-900 dark:text-gray-100">
+            <h1 class="font-display font-bold text-lg text-text">
                 Budget · {{ \App\Support\MoneyFormatter::bulanTahun($date) }}
             </h1>
 
             <form method="GET" action="{{ route('budgets.index') }}" class="flex items-center gap-2">
                 <input type="month" name="month" value="{{ $month }}" onchange="this.form.submit()"
                        aria-label="Pilih Bulan"
-                       class="min-h-[44px] rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 text-sm">
+                       class="min-h-[44px] rounded-lg border-muted bg-bg/50 text-text focus:border-[#7D66B8] focus:ring-2 focus:ring-[#7D66B8]/35 text-sm">
             </form>
         </div>
     </x-slot>
 
     @if ($errors->any())
-        <div class="mb-4 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 px-4 py-3 text-sm text-red-700 dark:text-red-300">
+        <div class="mb-4 rounded-xl bg-accent/35 border border-muted px-4 py-3 text-sm font-semibold text-text">
             {{ $errors->first() }}
         </div>
     @endif
@@ -25,14 +25,14 @@
                 @csrf
                 <input type="hidden" name="month" value="{{ $month }}">
                 <button type="submit"
-                        class="min-h-[44px] px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800">
+                        class="min-h-[44px] px-4 py-2 rounded-lg border border-muted bg-surface text-sm font-semibold text-text hover:bg-accent-soft/70 transition-colors">
                     Salin dari bulan lalu
                 </button>
             </form>
         </div>
     @endif
 
-    <form method="POST" action="{{ route('budgets.store') }}" class="space-y-4">
+    <form method="POST" action="{{ route('budgets.store') }}" class="space-y-5">
         @csrf
         <input type="hidden" name="month" value="{{ $month }}">
 
@@ -42,18 +42,19 @@
                     $budgetAmount = $budgets->get($category->id)?->amount ?? 0;
                     $spent = (int) ($spentByCategory->get($category->id) ?? 0);
                     $pct = $budgetAmount > 0 ? (int) round(($spent / $budgetAmount) * 100) : 0;
-                    $barColor = $pct >= 100 ? 'bg-rose-600' : ($pct >= 80 ? 'bg-amber-500' : 'bg-teal-600');
+                    $barColor = $pct >= 100 ? 'bg-text/85' : ($pct >= 80 ? 'bg-accent' : 'bg-accent-soft');
+                    $cardBorder = $pct >= 100 ? 'border-text/70' : 'border-muted';
                 @endphp
-                <div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 space-y-3">
+                <div class="bg-surface/85 rounded-xl border {{ $cardBorder }} p-4 space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-9 h-9 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-teal-600 dark:text-teal-400 shrink-0">
+                            <span class="w-9 h-9 rounded-lg bg-bg/60 border border-muted flex items-center justify-center text-text shrink-0">
                                 <x-category-icon :name="$category->icon" class="w-4 h-4" />
                             </span>
-                            <span class="font-medium text-sm text-gray-900 dark:text-gray-100 truncate">{{ $category->name }}</span>
+                            <span class="font-semibold text-sm text-text truncate">{{ $category->name }}</span>
                         </div>
                         @if ($budgetAmount > 0)
-                            <span class="text-xs font-semibold {{ $pct >= 100 ? 'text-rose-600 dark:text-rose-400' : ($pct >= 80 ? 'text-amber-600 dark:text-amber-400' : 'text-gray-600 dark:text-gray-400') }}">
+                            <span class="font-display text-xs font-bold tabular-nums {{ $pct >= 100 ? 'text-text underline decoration-[#7D66B8]' : 'text-text' }}">
                                 {{ $pct }}%
                             </span>
                         @endif
@@ -61,10 +62,10 @@
 
                     @if ($budgetAmount > 0)
                         <div>
-                            <div class="w-full h-2 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
-                                <div class="h-full {{ $barColor }}" style="width: {{ min($pct, 100) }}%"></div>
+                            <div class="w-full h-2.5 rounded-full bg-bg/60 border border-muted/50 overflow-hidden">
+                                <div class="h-full {{ $barColor }} rounded-full" style="width: {{ min($pct, 100) }}%"></div>
                             </div>
-                            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                            <p class="mt-1.5 text-xs text-text/75 tabular-nums">
                                 Terpakai {{ \App\Support\MoneyFormatter::rupiah($spent) }} dari {{ \App\Support\MoneyFormatter::rupiah($budgetAmount) }}
                             </p>
                         </div>
@@ -80,7 +81,7 @@
                                value="{{ old('amounts.' . $category->id, $budgetAmount > 0 ? $budgetAmount : '') }}"
                                placeholder="Nominal budget (Rp)"
                                @disabled(! auth()->user()->hasVerifiedEmail())
-                               class="w-full min-h-[44px] rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 text-sm">
+                               class="w-full min-h-[44px] rounded-lg border-muted bg-bg/50 text-text placeholder:text-text/45 focus:border-[#7D66B8] focus:ring-2 focus:ring-[#7D66B8]/35 text-sm tabular-nums disabled:opacity-50">
                     </div>
                 </div>
             @endforeach
@@ -89,7 +90,7 @@
         @if (auth()->user()->hasVerifiedEmail())
             <div class="pt-2">
                 <button type="submit"
-                        class="min-h-[44px] px-6 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-medium">
+                        class="min-h-[44px] px-6 py-2.5 rounded-lg bg-accent hover:brightness-95 text-text border border-muted text-sm font-semibold transition">
                     Simpan Budget
                 </button>
             </div>

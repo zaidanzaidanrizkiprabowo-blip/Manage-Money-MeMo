@@ -20,9 +20,10 @@ window.renderDashboardCharts = function (donut, bar) {
                 datasets: [{
                     data: hasData ? donut.values : [1],
                     backgroundColor: hasData
-                        ? ['#0f766e', '#2563eb', '#d97706', '#e11d48', '#7c3aed', '#0891b2', '#64748b']
-                        : ['#e5e7eb'],
-                    borderWidth: 0,
+                        ? ['#A491D3', '#C5DCA0', '#818AA3', '#232838', '#F9DAD0', 'rgba(164, 145, 211, 0.65)', 'rgba(197, 220, 160, 0.7)']
+                        : ['rgba(129, 138, 163, 0.25)'],
+                    borderWidth: 1,
+                    borderColor: '#F5F2B8',
                 }],
             },
             options: {
@@ -31,7 +32,11 @@ window.renderDashboardCharts = function (donut, bar) {
                 plugins: {
                     legend: {
                         position: 'bottom',
-                        labels: { boxWidth: 12, padding: 12 },
+                        labels: {
+                            color: '#232838',
+                            boxWidth: 12,
+                            padding: 12,
+                        },
                     },
                 },
             },
@@ -51,13 +56,17 @@ window.renderDashboardCharts = function (donut, bar) {
                     {
                         label: 'Pemasukan',
                         data: bar.income || [],
-                        backgroundColor: '#10b981',
+                        backgroundColor: '#C5DCA0',
+                        borderColor: '#818AA3',
+                        borderWidth: 1,
                         borderRadius: 4,
                     },
                     {
                         label: 'Pengeluaran',
                         data: bar.expense || [],
-                        backgroundColor: '#f43f5e',
+                        backgroundColor: '#A491D3',
+                        borderColor: '#818AA3',
+                        borderWidth: 1,
                         borderRadius: 4,
                     },
                 ],
@@ -66,10 +75,21 @@ window.renderDashboardCharts = function (donut, bar) {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { position: 'bottom' },
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#232838' },
+                    },
                 },
                 scales: {
-                    y: { beginAtZero: true },
+                    x: {
+                        ticks: { color: '#232838' },
+                        grid: { color: 'rgba(129, 138, 163, 0.25)' },
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#232838' },
+                        grid: { color: 'rgba(129, 138, 163, 0.25)' },
+                    },
                 },
             },
         });

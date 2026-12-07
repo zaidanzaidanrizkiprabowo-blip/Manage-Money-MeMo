@@ -1,4 +1,9 @@
 <x-guest-layout>
+    <div class="mb-5">
+        <h1 class="font-display text-xl font-bold text-text">Buat Akun Baru</h1>
+        <p class="text-xs text-text/75 mt-1">Mulai catat pemasukan dan pengeluaran Anda.</p>
+    </div>
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
@@ -39,12 +44,12 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('login') }}">
+        <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-muted/50">
+            <a class="underline decoration-[#7D66B8] text-sm font-medium text-text/85 hover:text-text rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D66B8]" href="{{ route('login') }}">
                 {{ __('Already registered?') }}
             </a>
 
-            <x-primary-button class="ms-4">
+            <x-primary-button class="ms-auto">
                 {{ __('Register') }}
             </x-primary-button>
         </div>
