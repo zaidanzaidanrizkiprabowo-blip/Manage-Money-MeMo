@@ -56,12 +56,18 @@ class Dashboard extends Component
         $totalBalance = (int) $wallets->sum(fn (Wallet $w) => $w->computed_balance);
 
         // Query 2: Pemasukan & pengeluaran 6 bulan terakhir (tanpa transfer & penyesuaian)
+        $monthExpr = match (DB::getDriverName()) {
+            'pgsql' => "TO_CHAR(transactions.date, 'YYYY-MM')",
+            'mysql', 'mariadb' => "DATE_FORMAT(transactions.date, '%Y-%m')",
+            default => 'SUBSTR(transactions.date, 1, 7)',
+        };
+
         $sixMonthRows = Transaction::query()
             ->leftJoin('categories', 'transactions.category_id', '=', 'categories.id')
             ->whereIn('transactions.type', ['income', 'expense'])
             ->whereBetween('transactions.date', [$sixMonthsStart, $monthEnd])
-            ->where(fn ($q) => $q->whereNull('categories.is_system')->orWhere('categories.is_system', 0))
-            ->selectRaw('SUBSTR(transactions.date, 1, 7) as ym, transactions.type, SUM(transactions.amount) as total')
+            ->where(fn ($q) => $q->whereNull('categories.is_system')->orWhere('categories.is_system', false))
+            ->selectRaw("{$monthExpr} as ym, transactions.type, SUM(transactions.amount) as total")
             ->groupBy('ym', 'transactions.type')
             ->get();
 
@@ -86,7 +92,7 @@ class Dashboard extends Component
         $expenseByCategory = Transaction::query()
             ->join('categories', 'transactions.category_id', '=', 'categories.id')
             ->where('transactions.type', 'expense')
-            ->where('categories.is_system', 0)
+            ->where('categories.is_system', false)
             ->whereBetween('transactions.date', [$monthStart, $monthEnd])
             ->selectRaw('categories.id as category_id, categories.name as category_name, SUM(transactions.amount) as total')
             ->groupBy('categories.id', 'categories.name')
